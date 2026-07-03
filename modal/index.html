@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モーダルウィンドウ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <h1>モーダルウィンドウ</h1>
+        <button @click="show = true">
+            詳細を見る
+        </button>
+
+    <div 
+        class="overlay"
+        :class="{show: show}"
+        @click.self="show = false"
+    >
+        <div class="modal" @click.stop>
+            <h2>お知らせ</h2>
+                <p>
+	                背景をクリックすると閉じます。<br>
+	                この枠内をクリックしても閉じません。
+	            </p>
+
+                <button @click="show = false">
+                    閉じる
+                </button>
+        </div>
+    </div>
+</div>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
